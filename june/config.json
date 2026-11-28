@@ -37,7 +37,7 @@
     "hosts": ["kit", "cog"],
     "host": "kit",
     "agent": "pi",
-    "agents": ["pi", "claude", "codex", "agy"],
+    "agents": ["pi", "claude", "codex", "opencode", "agy"],
     "settle": 90,
     "retire": true,
     "improve": { "file": "work/suderman/june/june.org" }
