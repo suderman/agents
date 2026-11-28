@@ -178,9 +178,8 @@ changing their targets. There are no whole-home source/store symlinks.
 Pi deep-merges declared settings and preserves unknown keys. It retires the
 old =subagents= setting and MCP-adapter cache files. Declared files, extensions,
 prompts, and themes are refreshed without removing unrelated entries. A
-machine-generated =themes/stylix.json= survives. =pi/fix-dcp-package= repairs
-pi-dcp's incorrectly published TypeBox dependency without changing extension
-code. Pi packages and package-provided skills remain Pi-managed.
+machine-generated =themes/stylix.json= survives. Pi packages and package-provided
+skills remain Pi-managed.
 
 *** MCP servers
 
@@ -270,8 +269,9 @@ See Claude's [[https://code.claude.com/docs/en/settings-reference][settings refe
 [[https://code.claude.com/docs/en/model-config][model and effort settings]], and
 [[https://code.claude.com/docs/en/memory][instruction loading]]. Run =claude doctor= to check installation and settings,
 and =/memory= in a session to inspect loaded instruction paths. On a new machine,
-start =claude= and complete login and first-run confirmations. Keep auth and
-interactive application state in Claude's writable home, not in this repository.
+sign each numbered account in with =june accounts login= (see June's Harness
+accounts). Keep auth and interactive application state in Claude's writable
+homes, not in this repository.
 
 The existing NixOS Home Manager module at
 =/etc/nixos/modules/home/default/options/claude-code.nix= supplies the llm-agents
@@ -283,20 +283,21 @@ June merges =agy/settings.json= into =~/.gemini/antigravity-cli/settings.json=. 
 
 The adapter adds both shared skill roots to =skills.json= without replacing other entries. It merges Chrome DevTools and DaVinci Resolve into =mcp_config.json= when their commands are on =PATH=. It preserves other servers and =agy mcp enable/disable= choices. A private =.agents-mcp.json= record lets apply remove its own servers when their commands disappear and refuse to overwrite locally edited definitions or unowned name collisions.
 
-Run =AGENTS_HARNESSES=agy june harness apply=, then =agy= and complete Google's sign-in if needed. Use =/info= to inspect discovered customizations and =agy mcp list= to list servers. See Google's [[https://antigravity.google/docs/customization-discovery/][customization discovery]] and [[https://antigravity.google/docs/cli/using/][CLI settings]] docs.
+Run =AGENTS_HARNESSES=agy june harness apply=. Each numbered account (=agy1=, =agy2=, ...) keeps its own login in its June account folder rather than the shared keyring; sign one in with =june accounts login agyN=. Use =/info= to inspect discovered customizations and =agy mcp list= to list servers. See Google's [[https://antigravity.google/docs/customization-discovery/][customization discovery]] and [[https://antigravity.google/docs/cli/using/][CLI settings]] docs.
 
 *** Codex CLI
 June merges =codex/config.toml= into the writable =$CODEX_HOME/config.toml=. It sets high reasoning effort without choosing a model or changing approvals or sandboxing. It adds Chrome DevTools and DaVinci Resolve when their commands are available and their server names are unused. Existing server definitions stay Codex-owned. To remove a deployed server, remove it with =codex mcp remove= and remove its declaration or make the optional command unavailable before the next apply.
 
-Codex already searches =~/.agents/skills=. The adapter links =~/profile/skills= under =$CODEX_HOME/skills/agents-profile= without replacing native skills. It copies =codex/AGENTS.md= and saves replaced instructions or configuration under =$CODEX_HOME/backups/=. It leaves =AGENTS.override.md=, auth, and sessions alone. See [[https://developers.openai.com/codex/config-basic][configuration]] and [[https://developers.openai.com/codex/skills][skill discovery]]. Run =AGENTS_HARNESSES=codex june harness apply=, then =codex login= if you need to sign in.
+Codex already searches =~/.agents/skills=. The adapter links =~/profile/skills= under =$CODEX_HOME/skills/agents-profile= without replacing native skills. It copies =codex/AGENTS.md= and saves replaced instructions or configuration under =$CODEX_HOME/backups/=. It leaves =AGENTS.override.md=, auth, and sessions alone. See [[https://developers.openai.com/codex/config-basic][configuration]] and [[https://developers.openai.com/codex/skills][skill discovery]]. Run =AGENTS_HARNESSES=codex june harness apply=, then =june accounts login codexN= to sign a numbered account in.
 
 ** Nix packages and machine integration
 =/etc/nixos= installs the harnesses from numtide's [[https://github.com/numtide/llm-agents.nix][llm-agents]] input. Pi uses its
 Node build, so codemode's worker is available, and copies to Herdr's client
 clipboard over OSC 52; that patch and its checks are =packages/pi.nix= and
 =checks/pi= there. =programs.agents.enable= provides this checkout and keeps it
-across reboots; it reads only =pi/themes/catppuccin-mocha.json= from it, for the
-Stylix Pi theme. This repository has no flake.
+across reboots. =/etc/nixos= also pins this repository as plain source and reads
+only =pi/themes/catppuccin-mocha.json= from it, for the Stylix Pi theme. This
+repository has no flake.
 
 For default Claude Code paths, persist =~/.claude/= and =~/.claude.json=.
 The directory holds settings, skills, commands, plugins, Linux login credentials,
