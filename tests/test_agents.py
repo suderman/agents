@@ -403,33 +403,18 @@ class AgentsTests(unittest.TestCase):
         self.assertIn(f"FAIL claude ({profiles[-1]}) deployment", result.stdout)
         self.assertEqual(before, snapshot(self.home))
 
-    def test_june_account_folders_receive_only_their_own_state(self):
+    def test_june_account_folders_are_left_to_june(self):
         (self.home / "src").mkdir()
-        self.write("claude/mcp.json", {"mcpServers": {
-            "shared": {"type": "http", "url": "https://example.invalid/mcp"},
-        }})
         self.command("apply")
-        base = self.home / ".claude"
         folder = self.home / ".local/state/june/accounts/claude1"
         folder.mkdir(parents=True)
-        for entry in base.iterdir():
+        for entry in (self.home / ".claude").iterdir():
             (folder / entry.name).symlink_to(entry)
-        (folder / ".claude.json").write_text(json.dumps({"oauthAccount": {"emailAddress": "a@example.invalid"},
-                                                        "hasSeenAutoDefaultNotice": False}))
+        (folder / ".claude.json").write_text(json.dumps({"oauthAccount": {"emailAddress": "a@example.invalid"}}))
+        before = snapshot(folder)
         result = self.command("apply")
-        self.assertIn(f"claude: applied to {folder}", result.stdout)
-        state = json.loads((folder / ".claude.json").read_text())
-        self.assertEqual(state["oauthAccount"]["emailAddress"], "a@example.invalid")
-        self.assertTrue(state["hasCompletedOnboarding"])
-        self.assertFalse(state["hasSeenAutoDefaultNotice"], "a profile's own answer wins over the default")
-        self.assertIn("shared", state["mcpServers"])
-        self.assertTrue(state["projects"][str(self.home / "src")]["hasTrustDialogAccepted"])
-        for name in ["settings.json", "CLAUDE.md", "skills", ".agents-managed.json"]:
-            self.assertTrue((folder / name).is_symlink(), name)
-        before = snapshot(self.home)
-        result = self.command("doctor")
-        self.assertIn(f"OK claude ({folder}) deployment", result.stdout)
-        self.assertEqual(before, snapshot(self.home))
+        self.assertNotIn(str(folder), result.stdout)
+        self.assertEqual(before, snapshot(folder), "june accounts apply writes what an account folder keeps")
 
     def test_claude_config_override_applies_only_one_profile(self):
         before = snapshot(self.home)
@@ -448,10 +433,8 @@ class AgentsTests(unittest.TestCase):
         self.assertEqual(before, snapshot(self.home))
 
     def test_claude_profile_preflight_fails_before_any_writes(self):
-        folder = self.home / ".local/state/june/accounts/claude1"
-        folder.mkdir(parents=True)
         for path, content, error in [(self.home / ".claude/settings.json", "[]", "must be a JSON object"),
-                                     (folder / ".claude.json", '{"projects":[]}', "Claude workspace trust")]:
+                                     (self.home / ".claude.json", '{"projects":[]}', "Claude workspace trust")]:
             with self.subTest(path=path):
                 path.write_text(content)
                 before = snapshot(self.home)

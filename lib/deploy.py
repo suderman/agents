@@ -44,28 +44,16 @@ def destinations():
     }
 
 
-def account_folders():
-    """June's Claude account folders (claude1, claude2, ...), which share all but their login and .claude.json with ~/.claude."""
-    root = Path.home() / ".local/state/june/accounts"
-    return sorted(p for p in root.glob("claude[0-9]") if p.is_dir() and not p.is_symlink()) if root.is_dir() else []
-
-
 def deployments(names):
+    # June's account folders (claude1, codex2, ...) link to these homes; `june accounts apply` writes what each keeps.
     configured = destinations()
     for name in names:
         yield name, configured[name]
-        if name == "claude" and not os.environ.get("CLAUDE_CONFIG_DIR"):
-            for folder in account_folders():
-                yield name, folder
 
 
-def bootstrap(name, destination, *args, capture=False):
-    env = os.environ.copy()
-    if name == "claude" and destination != destinations()["claude"]:
-        env["CLAUDE_CONFIG_DIR"] = str(destination)
-        if destination in account_folders():
-            args = ("--state-only", *args)
-    return run(str(ROOT / name / "bootstrap"), *args, capture=capture, env=env)
+def bootstrap(name, *args, capture=False):
+    # Each bootstrap finds its destination itself, honoring the same overrides as destinations().
+    return run(str(ROOT / name / "bootstrap"), *args, capture=capture)
 
 
 def validate_prompts():
@@ -100,7 +88,7 @@ def preflight(names):
     skills["collisions"](entries)
     validate_prompts()
     for name, destination in deployments(names):
-        bootstrap(name, destination, "--check")
+        bootstrap(name, "--check")
     native_collisions(names, entries)
     return entries
 
@@ -117,7 +105,7 @@ def verify(name, destination):
     """Check declared files and merged settings, not auth or network services."""
     source = ROOT / name
     if name in ("claude", "agy", "codex"):
-        bootstrap(name, destination, "--verify")
+        bootstrap(name, "--verify")
         return
     if name == "june":
         # Copied whole: June reads these and never writes them.
@@ -164,7 +152,7 @@ def apply():
         skills["realize"](entries, update=False)
     skills["check_tree"](entries)
     for name, destination in deployments(names):
-        bootstrap(name, destination)
+        bootstrap(name)
         verify(name, destination)
         print(f"{name}: applied to {destination}", flush=True)
 
@@ -223,7 +211,7 @@ def doctor():
     for name, destination in deployments(enabled()):
         print(f"{name} destination: {destination}")
         label = f"{name} ({destination})" if name == "claude" else name
-        report(f"{label} preflight", lambda name=name, destination=destination: bootstrap(name, destination, "--check", capture=True))
+        report(f"{label} preflight", lambda name=name: bootstrap(name, "--check", capture=True))
         report(f"{label} deployment", lambda name=name, destination=destination: verify(name, destination))
         binary = "hermes" if name == "hermes" else name
         print(f"{name} binary: {shutil.which(binary) or 'not installed; config deployment does not require it'}")
