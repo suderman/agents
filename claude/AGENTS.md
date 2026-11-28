@@ -40,7 +40,7 @@ personal commands. That collection has no Git history. Ask before editing them.
 `~/.agents/skills` combines generated community content with repository skills
 linked from the checkouts that own them, such as June's `skills/`. Resolve a
 skill's link and edit a repository skill in its owning repository. Change
-community selections through `~/.agents/agents skill`, not by editing
+community selections through `june harness skill`, not by editing
 downloaded files. Native Claude skills and state remain owned by Claude Code.
 
 Keep secrets out of repositories and logs. Do not edit `/etc/nixos` unless
