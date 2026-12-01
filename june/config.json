@@ -10,7 +10,7 @@
     },
     "focus": {
       "modelId": "gpt-6.2-sol",
-      "thinkingLevel": "medium"
+      "thinkingLevel": "high"
     },
     "patter": {
       "modelId": "gpt-6-luna"
