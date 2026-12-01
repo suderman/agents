@@ -5,28 +5,28 @@
       "ref": "main",
       "name": "impeccable",
       "git": "https://github.com/pbakaus/impeccable.git",
-      "revision": "2a26f1c50b9c4f86d10c0fec8f74cf523a2236e7"
+      "revision": "e133001fee028d577d3640aecc107f4d6805cf34"
     },
     {
       "path": "skills/systematic-debugging",
       "ref": "main",
       "name": "systematic-debugging",
       "git": "https://github.com/obra/superpowers.git",
-      "revision": "8ca22dba9a94f28898bbce59f2537ff4d87c747d"
+      "revision": "22f0b463e7a5e579904dd6211a520321035526f7"
     },
     {
       "path": "pstack/skills/unslop",
       "ref": "main",
       "name": "unslop",
       "git": "https://github.com/cursor/plugins.git",
-      "revision": "d0ef80d86795816da932a153458c5dbe192d294e"
+      "revision": "eb55343ae3a4756eb49fee9367d1e870992414b4"
     },
     {
       "path": "skills/web-design-guidelines",
       "ref": "main",
       "name": "web-design-guidelines",
       "git": "https://github.com/vercel-labs/agent-skills.git",
-      "revision": "063bee94c3f4df8453406c830b0a7df0f2860278"
+      "revision": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
     }
   ]
 }
