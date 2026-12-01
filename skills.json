@@ -53,6 +53,13 @@
       ]
     },
     {
+      "name": "nixos-deploy",
+      "local": [
+        "~/src/suderman/june/skills/nixos-deploy",
+        "~/.config/june/skills/nixos-deploy"
+      ]
+    },
+    {
       "name": "june-art",
       "local": "~/src/suderman/june/.agents/skills/june-art"
     },
