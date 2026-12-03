@@ -60,6 +60,7 @@
     "chattingMinutes": 15
   },
   "looseEnds": { "enabled": true, "at": "20:30" },
+  "open": { "enabled": true, "settleMinutes": 5, "everyMinutes": 60, "outsideHours": 4, "maxTries": 3 },
   "conflicts": { "enabled": true, "at": "00:30" },
   "ntfy": { "url": "https://ntfy.hub/june" },
   "mail": {
