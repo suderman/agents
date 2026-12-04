@@ -30,11 +30,12 @@
     "session": "default",
     "hosts": {
       "cog": {},
-      "lux": {}
+      "lux": {},
+      "bot": { "ssh": "june@bot" }
     }
   },
   "dispatch": {
-    "hosts": ["kit", "cog"],
+    "hosts": ["kit", "cog", "bot"],
     "host": "kit",
     "agent": "pi",
     "agents": ["pi", "claude", "codex", "opencode", "agy"],
