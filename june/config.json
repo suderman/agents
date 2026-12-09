@@ -68,6 +68,7 @@
     "query": "tag:inbox and tag:unread",
     "accounts": { "suderman": "home", "nonfiction": "work" }
   },
+  "recall": { "enabled": true },
   "watch": { "enabled": true, "gapMinutes": 10 },
   "patter": {
     "openAfterSeconds": 8,
