@@ -30,7 +30,7 @@
     "session": "default",
     "hosts": {
       "cog": {},
-      "bot": { "ssh": "june@bot" }
+      "bot": {}
     }
   },
   "dispatch": {
