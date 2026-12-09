@@ -1,6 +1,18 @@
 {
   "retiredMcpServers": ["DaVinci Resolve"],
   "mcpServers": {
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--browser-url=http://127.0.0.1:9222",
+        "--no-usage-statistics"
+      ],
+      "env": {},
+      "optional": true
+    },
     "davinci-resolve": {
       "type": "stdio",
       "command": "davinci-resolve-mcp",
