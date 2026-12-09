@@ -29,13 +29,13 @@
   "herdr": {
     "session": "default",
     "hosts": {
-      "cog": {},
-      "bot": {}
+      "kit": {},
+      "cog": {}
     }
   },
   "dispatch": {
     "hosts": ["kit", "cog", "bot"],
-    "host": "kit",
+    "host": "bot",
     "agent": "pi",
     "agents": ["pi", "claude", "codex", "opencode", "agy"],
     "settle": 90,
