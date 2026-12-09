@@ -67,6 +67,10 @@
     {
       "name": "health-records",
       "local": "~/src/suderman/health/skills/health-records"
+    },
+    {
+      "name": "recall-history",
+      "local": "~/src/suderman/recall/skills/recall-history"
     }
   ]
 }
