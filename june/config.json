@@ -9,8 +9,8 @@
       "thinkingLevel": "medium"
     },
     "focus": {
-      "modelId": "gpt-6.2-sol",
-      "thinkingLevel": "high"
+      "modelId": "gpt-6.3-astra",
+      "thinkingLevel": "medium"
     },
     "patter": {
       "modelId": "gpt-6-luna"

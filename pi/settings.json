@@ -1,8 +1,9 @@
 {
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.2-sol",
-  "defaultThinkingLevel": "high",
+  "defaultModel": "gpt-6.3-astra",
+  "defaultThinkingLevel": "medium",
   "enabledModels": [
+    "openai-codex/gpt-6.3-astra:medium",
     "openai-codex/gpt-6.2-sol:high",
     "openai-codex/gpt-6.2-astra:high",
     "openai-codex/gpt-6.1-sol:high",
