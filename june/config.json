@@ -69,6 +69,7 @@
     "accounts": { "suderman": "home", "nonfiction": "work" }
   },
   "recall": { "enabled": true },
+  "signIns": { "file": "~/.local/state/chromium-agent/sign-ins.json" },
   "watch": { "enabled": true, "gapMinutes": 10 },
   "patter": {
     "openAfterSeconds": 8,
