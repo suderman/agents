@@ -16,7 +16,7 @@ hc read <unique-name> --lines 120
 
 `--no-parent` keeps Pi running when you exit. Use the address or name `hc run` returns; never guess one. Use a short, unique name. Do not pass model overrides. `hc wait` returns when Pi stops working, or at its timeout, which is a check-in, not a failure; wait again. Done means its turn ended, not that the task succeeded: read Pi's answer and verify the result. A status of blocked means Pi waits for a person: tell Jon, never answer approval dialogs yourself. Follow up with `hc send <unique-name> "..."`, which refuses to type into a blocked dialog. If a start or send fails, inspect `hc get` and `hc read` before retrying; do not repeat prompts blindly. Leave the finished terminal for Jon unless he asks to close it, and never touch terminals you did not start.
 
-This is NixOS. Use `nix shell` for temporary tools and the project's devshell when available. Do not use apt, brew, or global package installs. Check whether work belongs to an existing Org project under `~/org/work/` before substantive work. Keep its task record current.
+This is NixOS. Use `nix shell` for temporary tools and the project's devshell when available. Do not use apt, brew, or global package installs. Check whether work belongs to an existing Org project under `~/org/projects/` before substantive work. Keep its task record current.
 
 Read before editing. Investigate errors before changing code. Run checks before claiming success, and report what was verified. Preserve supplied materials, secrets, and existing runtime state.
 

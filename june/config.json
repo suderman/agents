@@ -82,7 +82,7 @@
       "~/org/calendar/wife.org",
       "~/org/calendar/garbage.org",
       "~/org/calendar/events.org",
-      "~/org/calendar/fresha.org"
+      "~/org/feeds/fresha.org"
     ],
     "homeAssistant": {
       "people": ["person.jon_suderman"],

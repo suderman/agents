@@ -13,7 +13,7 @@
 
 ## Project task tracking
 
-Before substantive work, check for a matching Org project under `~/org/work/`. Do this before research, installs, or edits, including package, config, automation, or service changes outside a repository.
+Before substantive work, check for a matching Org project under `~/org/projects/`. Do this before research, installs, or edits, including package, config, automation, or service changes outside a repository.
 
 - If one exists, load `project-org-tasks` and follow it. Its task checklist is your todo list. Keep it current as you work so the user can see progress there.
 - Skip only quick answers, read-only lookups, isolated commands, and trivial edits. Work without a source edit is not automatically trivial. When unsure, track it.

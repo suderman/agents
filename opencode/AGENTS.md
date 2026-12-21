@@ -96,7 +96,7 @@ for.
 ## Project task tracking
 
 For substantive repository work, check whether the repository maps to an
-existing Org project under `~/org/work/`.
+existing Org project under `~/org/projects/`.
 
 - When an existing project is available, load the `project-org-tasks` skill and
   use its Org project file as the persistent task and progress record.

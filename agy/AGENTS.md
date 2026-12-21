@@ -8,7 +8,7 @@
 
 ## Project task tracking
 
-Before substantive work, check for a matching Org project under `~/org/work/`. If one exists, load `project-org-tasks` and keep its checklist current. Skip quick answers, read-only lookups, isolated commands, and trivial edits. Do not create a project unless asked.
+Before substantive work, check for a matching Org project under `~/org/projects/`. If one exists, load `project-org-tasks` and keep its checklist current. Skip quick answers, read-only lookups, isolated commands, and trivial edits. Do not create a project unless asked.
 
 ## Working rules
 

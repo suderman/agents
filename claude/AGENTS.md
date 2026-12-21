@@ -8,7 +8,7 @@ that solves the requested problem, with standard libraries before dependencies.
 Run checks before claiming success and report the commands and results.
 Do not commit or push unless asked.
 
-Before substantive work, look for an existing project under `~/org/work/`.
+Before substantive work, look for an existing project under `~/org/projects/`.
 When one exists, load `project-org-tasks`, resume its task, and keep that Org
 record current. Do not create repository-local planning files as a substitute.
 
