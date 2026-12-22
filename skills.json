@@ -46,6 +46,13 @@
       ]
     },
     {
+      "name": "track",
+      "local": [
+        "~/src/suderman/june/skills/track",
+        "~/.config/june/skills/track"
+      ]
+    },
+    {
       "name": "development-review",
       "local": [
         "~/src/suderman/june/skills/development-review",
