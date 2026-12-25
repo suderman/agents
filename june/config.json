@@ -40,7 +40,7 @@
     "agents": ["pi", "claude", "codex", "agy"],
     "settle": 90,
     "retire": true,
-    "improve": { "file": "work/suderman/june/june.org" }
+    "improve": { "file": "projects/june/june.org" }
   },
   "accounts": { "claude": 2, "codex": 4, "pi": 4, "agy": 1 },
   "rhythm": {
