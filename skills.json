@@ -64,6 +64,10 @@
       "local": "~/src/suderman/june/.agents/skills/june-art"
     },
     {
+      "name": "june-animation",
+      "local": "~/src/suderman/june/.agents/skills/june-animation"
+    },
+    {
       "name": "household-finance",
       "local": "~/src/suderman/finance/skills/household-finance"
     },
