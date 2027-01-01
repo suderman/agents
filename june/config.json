@@ -9,8 +9,8 @@
       "thinkingLevel": "medium"
     },
     "focus": {
-      "modelId": "gpt-6.3-astra",
-      "thinkingLevel": "medium"
+      "modelId": "gpt-6.2-sol",
+      "thinkingLevel": "high"
     },
     "patter": {
       "modelId": "gpt-6-luna"
@@ -42,7 +42,13 @@
     "retire": true,
     "improve": { "file": "projects/june/june.org" }
   },
-  "accounts": { "claude": 2, "codex": 4, "pi": 4, "agy": 1, "reserved": "codex2" },
+  "accounts": {
+    "claude": 2,
+    "codex": 4,
+    "pi": 4,
+    "agy": 1,
+    "reserved": "codex2"
+  },
   "rhythm": {
     "wake": "05:00",
     "quiet": "22:00",
@@ -60,7 +66,13 @@
     "chattingMinutes": 15
   },
   "looseEnds": { "enabled": true, "at": "20:30" },
-  "open": { "enabled": true, "settleMinutes": 5, "everyMinutes": 60, "outsideHours": 4, "maxTries": 3 },
+  "open": {
+    "enabled": true,
+    "settleMinutes": 5,
+    "everyMinutes": 60,
+    "outsideHours": 4,
+    "maxTries": 3
+  },
   "conflicts": { "enabled": true, "at": "00:30" },
   "ntfy": { "url": "https://ntfy.hub/june" },
   "mail": {
